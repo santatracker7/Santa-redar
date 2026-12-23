@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Tracker 🎅</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: #061A40;
+  color: white;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4,16,43,.95),
+      rgba(6,26,64,.65),
+      rgba(4,16,43,.95)
+    ),
+    url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1920')
+    center/cover no-repeat;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: .7;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .34em;
+  color: rgba(255,255,255,.7);
+}
+
+.brand span {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.85rem, 6.6vw, 4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 24px;
+  line-height: 1.05;
+  text-shadow: 0 4px 28px rgba(0,0,0,.55);
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: 14px;
+  color: rgba(255,255,255,.7);
+  letter-spacing: .04em;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+.time-box {
+  width: 124px;
+  padding: 25px 5px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(12px);
+}
+
+.number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: rgba(255,255,255,.6);
+  text-transform: uppercase;
+}
+
+.separator {
+  font-family: 'Outfit', sans-serif;
+  font-size: 30px;
+  color: rgba(255,255,255,.3);
+  padding-bottom: 22px;
+}
+
+.launch {
+  margin-top: 40px;
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.45);
+  text-transform: uppercase;
+}
+
+@media(max-width: 600px) {
+  .countdown {
+    gap: 5px;
+  }
+
+  .time-box {
+    width: 90px;
+    padding: 20px 3px;
+  }
+
+  .number {
+    font-size: 2.3rem;
+  }
+
+  .unit {
+    font-size: 8px;
+  }
+
+  .separator {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="snow" id="snow"></div>
+
+<main class="content">
+
+  <div class="brand">
+    <span>🎅</span>
+    SANTA TRACKER
+  </div>
+
+  <h1>Santa is getting ready!</h1>
+
+  <p class="subtitle">
+    Santa's journey begins in…
+  </p>
+
+  <div class="countdown">
+
+    <div class="time-box">
+      <div class="number" id="hours">--</div>
+      <div class="unit">Hours</div>
+    </div>
+
+    <div class="separator">:</div>
+
+    <div class="time-box">
+      <div class="number" id="minutes">--</div>
+      <div class="unit">Minutes</div>
+    </div>
+
+    <div class="separator">:</div>
+
+    <div class="time-box">
+      <div class="number" id="seconds">--</div>
+      <div class="unit">Seconds</div>
+    </div>
+
+  </div>
+
+  <p class="launch">
+    LAUNCH · 24 DECEMBER 2026 · 10:00 GMT
+  </p>
+
+</main>
+
+<script>
+// Create falling snow
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 75; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'snowflake';
+
+  const size = Math.random() * 4 + 2;
+
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.width = size + 'px';
+  flake.style.height = size + 'px';
+  flake.style.opacity = Math.random() * .6 + .3;
+  flake.style.animationDuration = (Math.random() * 9 + 7) + 's';
+  flake.style.animationDelay = -(Math.random() * 15) + 's';
+  flake.style.setProperty(
+    '--drift',
+    (Math.random() * 120 - 60) + 'px'
+  );
+
+  snow.appendChild(flake);
+}
+
+// Countdown to Christmas Eve
+const launchDate = new Date('2026-12-24T10:00:00Z').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = launchDate - now;
+
+  if (difference <= 0) {
+    document.querySelector('h1').textContent =
+      "Santa is on his way!";
+    document.getElementById('hours').textContent = "00";
+    document.getElementById('minutes').textContent = "00";
+    document.getElementById('seconds').textContent = "00";
+    return;
+  }
+
+  const hours = Math.floor(difference / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById('hours').textContent =
+    String(hours).padStart(2, '0');
+
+  document.getElementById('minutes').textContent =
+    String(minutes).padStart(2, '0');
+
+  document.getElementById('seconds').textContent =
+    String(seconds).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
